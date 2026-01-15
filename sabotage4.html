@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Single-Layer Gibberish Fix 🖤</title>
+<style>
+  body {font-family: monospace; padding: 30px; background:#111; color:#0f0;}
+  textarea {width:100%; height:250px; background:#000; color:#0f0; font-size:16px;}
+  button {padding:15px; font-size:18px; margin:10px;}
+</style>
+</head>
+<body>
+<h1>Single-Layer Gibberish Fix</h1>
+<p>Paste raw AI → NUKE (one-way) → copy. No loops, have fun king.👑</p>
+
+<textarea id="input" placeholder="Raw AI here..."></textarea><br>
+<button onclick="nuke()">NUKE (Single Pass)</button>
+
+<textarea id="output" readonly placeholder="Fixed text here..."></textarea>
+
+<script>
+async function translate(text, target) {
+  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${target}&dt=t&q=${encodeURIComponent(text)}`;
+  const res = await fetch(url);
+  const json = await res.json();
+  return json[0].map(x => x[0]).join('');
+}
+
+async function nuke() {
+  let text = document.getElementById('input').value;
+  if (!text) return alert("Paste raw first");
+  
+  const languages = ['jv', 'su', 'ceb', 'ht', 'yo']; // One chain, no repeat
+  document.getElementById('output').value = "One-shot chaos...";
+  
+  for (let lang of languages) {
+    text = await translate(text, lang);
+    document.getElementById('output').value += `\n--- Layer: ${lang} ---\n${text.slice(0, 100)}...`; // Debug peek, delete if paranoid
+  }
+  const final = await translate(text, 'en'); // Final mangled English
+  document.getElementById('output').value = final; // Show only final
+}
+</script>
+</body>
+</html>
